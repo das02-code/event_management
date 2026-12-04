@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3 class="mb-4">User Management</h3>
+<div class="card shadow-sm mb-4"><div class="card-body">
+<form method="POST" class="row g-2">
+    <div class="col-md-3"><input name="username" class="form-control" placeholder="Username" required></div>
+    <div class="col-md-3"><input name="password" type="password" class="form-control" placeholder="Password" required></div>
+    <div class="col-md-3"><select name="user_type" class="form-select">
+        <option>Admin</option><option>Manager</option><option>Staff</option></select></div>
+    <div class="col-md-3"><select name="status" class="form-select">
+        <option>Active</option><option>Inactive</option></select></div>
+    <div class="col-12"><button class="btn btn-primary">Create User</button></div>
+</form></div></div>
+
+<table class="table table-striped">
+<thead><tr><th>ID</th><th>Username</th><th>Type</th><th>Status</th><th>Action</th></tr></thead>
+<tbody>
+{% for u in items %}
+<tr><td>{{u.id}}</td><td>{{u.username}}</td><td>{{u.user_type}}</td>
+<td><span class="badge bg-{{'success' if u.status=='Active' else 'secondary'}}">{{u.status}}</span></td>
+<td><a href="{{url_for('delete_user',id=u.id)}}" class="btn btn-sm btn-danger">Delete</a></td></tr>
+{% else %}<tr><td colspan="5" class="text-center text-muted">No users yet</td></tr>{% endfor %}
+</tbody></table>
+{% endblock %}

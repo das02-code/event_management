@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3 class="mb-4">Event Bookings</h3>
+<div class="card shadow-sm mb-4"><div class="card-body">
+<form method="POST" class="row g-2">
+    <div class="col-md-3"><select name="customer_id" class="form-select" required>
+        <option value="">Select Customer</option>
+        {% for c in customers %}<option value="{{c.id}}">{{c.name}}</option>{% endfor %}
+    </select></div>
+    <div class="col-md-3"><select name="category_id" class="form-select" required>
+        <option value="">Select Category</option>
+        {% for c in categories %}<option value="{{c.id}}">{{c.name}}</option>{% endfor %}
+    </select></div>
+    <div class="col-md-3"><input name="event_name" class="form-control" placeholder="Event Name" required></div>
+    <div class="col-md-3"><input name="event_date" type="date" class="form-control" required></div>
+    <div class="col-md-2"><input name="start_time" class="form-control" placeholder="Start Time"></div>
+    <div class="col-md-2"><input name="end_time" class="form-control" placeholder="End Time"></div>
+    <div class="col-md-2"><input name="guests" type="number" class="form-control" placeholder="Guests"></div>
+    <div class="col-md-3"><input name="venue_name" class="form-control" placeholder="Venue Name"></div>
+    <div class="col-md-3"><select name="status" class="form-select">
+        <option>Pending</option><option>Confirmed</option><option>Completed</option><option>Cancelled</option>
+    </select></div>
+    <div class="col-md-6"><input name="event_address" class="form-control" placeholder="Event Address"></div>
+    <div class="col-md-6"><input name="description" class="form-control" placeholder="Description"></div>
+    <div class="col-12"><button class="btn btn-primary">Create Booking</button></div>
+</form></div></div>
+
+<table class="table table-striped">
+<thead><tr><th>ID</th><th>Event</th><th>Category</th><th>Customer</th><th>Date</th><th>Guests</th><th>Status</th><th>Action</th></tr></thead>
+<tbody>
+{% for b in items %}
+<tr>
+    <td>#{{b.id}}</td><td>{{b.event_name}}</td>
+    <td>{{b.category.name if b.category else '-'}}</td>
+    <td>{{b.customer.name if b.customer else '-'}}</td>
+    <td>{{b.event_date}}</td><td>{{b.guests}}</td>
+    <td><span class="badge bg-info">{{b.status}}</span></td>
+    <td><a href="{{url_for('delete_booking',id=b.id)}}" class="btn btn-sm btn-danger">Delete</a></td>
+</tr>
+{% else %}<tr><td colspan="8" class="text-center text-muted">No bookings yet</td></tr>{% endfor %}
+</tbody></table>
+{% endblock %}

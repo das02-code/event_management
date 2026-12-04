@@ -1,0 +1,25 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'Segoe UI', sans-serif; background: #f4f6f9; }
+
+.sidebar {
+    width: 230px; min-height: 100vh;
+    background: linear-gradient(180deg, #1e3a8a 0%, #3730a3 100%);
+    position: sticky; top: 0; overflow-y: auto; padding-bottom: 20px;
+}
+.sidebar h4 { color: #fff; }
+.sidebar a {
+    display: block; color: #c7d2fe; text-decoration: none;
+    padding: 10px 20px; font-size: 14px; border-left: 3px solid transparent;
+    transition: 0.2s;
+}
+.sidebar a:hover {
+    background: rgba(255,255,255,0.1); color: #fff; border-left: 3px solid #fbbf24;
+}
+.sidebar a i { margin-right: 8px; }
+
+.content { background: #f4f6f9; min-height: 100vh; }
+.card { border-radius: 12px; }
+.table thead { background: #f1f5f9; }
+.table thead th { font-size: 13px; text-transform: uppercase; color: #475569; }
+.btn-sm { padding: 4px 10px; font-size: 12px; }
+.alert { border-radius: 8px; }

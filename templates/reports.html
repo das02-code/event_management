@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3 class="mb-4">Reports</h3>
+<div class="row g-3">
+    {% set reports = [
+        ('Daily Booking','daily_report','calendar-day'),
+        ('Monthly Booking','monthly_report','calendar-month'),
+        ('Customer Report','customer_report','people'),
+        ('Venue Report','venue_report','geo-alt'),
+        ('Service Report','service_report','gear'),
+        ('Staff Report','staff_report','person-badge'),
+        ('Supplier Report','supplier_report','truck'),
+        ('Payment Report','payment_report','credit-card'),
+        ('Due Payments','due_report','exclamation-circle'),
+        ('Expense Report','expense_report','receipt'),
+        ('Profit & Loss','profit_loss_report','graph-up-arrow')
+    ] %}
+    {% for title, endpoint, icon in reports %}
+    <div class="col-md-3">
+        <a href="{{ url_for(endpoint) }}" class="text-decoration-none">
+            <div class="card shadow-sm h-100 border-0">
+                <div class="card-body text-center">
+                    <i class="bi bi-{{icon}} fs-1 text-primary"></i>
+                    <h6 class="mt-2">{{title}}</h6>
+                </div>
+            </div>
+        </a>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

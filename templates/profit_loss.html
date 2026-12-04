@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3 class="mb-4">Profit & Loss Report</h3>
+<a href="{{ url_for('reports') }}" class="btn btn-secondary mb-3">← Back</a>
+<div class="row g-3">
+    <div class="col-md-4"><div class="card text-bg-success"><div class="card-body">
+        <h5>Total Income</h5><h2>₹{{income}}</h2></div></div></div>
+    <div class="col-md-4"><div class="card text-bg-danger"><div class="card-body">
+        <h5>Total Expenses</h5><h2>₹{{expense}}</h2></div></div></div>
+    <div class="col-md-4"><div class="card text-bg-{{'primary' if profit>=0 else 'warning'}}"><div class="card-body">
+        <h5>Net {{'Profit' if profit>=0 else 'Loss'}}</h5><h2>₹{{profit}}</h2></div></div></div>
+</div>
+{% endblock %}

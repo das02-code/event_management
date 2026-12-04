@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3 class="mb-4">Dashboard</h3>
+<div class="row g-3">
+    {% set cards = [
+        ('Bookings','bookings','primary','calendar-event'),
+        ('Customers','customers','success','people'),
+        ('Services','services','info','gear'),
+        ('Venues','venues','warning','geo-alt'),
+        ('Payments','payments','secondary','credit-card'),
+        ('Expenses','expenses','danger','receipt'),
+        ('Staff','staff','dark','person-badge'),
+        ('Equipment','equipment','primary','tools')
+    ] %}
+    {% for label, key, color, icon in cards %}
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm text-bg-{{color}}">
+            <div class="card-body d-flex justify-content-between align-items-center">
+                <div>
+                    <h6>{{label}}</h6>
+                    <h3>{{stats[key]}}</h3>
+                </div>
+                <i class="bi bi-{{icon}} fs-1 opacity-50"></i>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="card mt-4 shadow-sm">
+    <div class="card-header bg-white"><strong>Recent Bookings</strong></div>
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+            <thead><tr><th>ID</th><th>Event</th><th>Date</th><th>Guests</th><th>Status</th></tr></thead>
+            <tbody>
+                {% for b in recent %}
+                <tr>
+                    <td>#{{b.id}}</td>
+                    <td>{{b.event_name}}</td>
+                    <td>{{b.event_date}}</td>
+                    <td>{{b.guests}}</td>
+                    <td><span class="badge bg-info">{{b.status}}</span></td>
+                </tr>
+                {% else %}
+                <tr><td colspan="5" class="text-center text-muted">No bookings yet</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

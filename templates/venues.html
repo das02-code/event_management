@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3 class="mb-4">Venues</h3>
+<div class="card shadow-sm mb-4"><div class="card-body">
+<form method="POST" class="row g-2">
+    <div class="col-md-3"><input name="name" class="form-control" placeholder="Venue Name" required></div>
+    <div class="col-md-3"><input name="venue_type" class="form-control" placeholder="Type"></div>
+    <div class="col-md-2"><input name="capacity" type="number" class="form-control" placeholder="Capacity"></div>
+    <div class="col-md-2"><input name="rental" type="number" step="0.01" class="form-control" placeholder="Rental"></div>
+    <div class="col-md-2"><input name="contact_person" class="form-control" placeholder="Contact Person"></div>
+    <div class="col-md-3"><input name="mobile" class="form-control" placeholder="Mobile"></div>
+    <div class="col-md-6"><input name="address" class="form-control" placeholder="Address"></div>
+    <div class="col-md-3"><select name="availability" class="form-select"><option>Available</option><option>Occupied</option></select></div>
+    <div class="col-md-3"><button class="btn btn-primary w-100">Add Venue</button></div>
+</form></div></div>
+
+<table class="table table-striped">
+<thead><tr><th>ID</th><th>Name</th><th>Type</th><th>Capacity</th><th>Rental</th><th>Status</th><th>Action</th></tr></thead>
+<tbody>
+{% for v in items %}
+<tr><td>{{v.id}}</td><td>{{v.name}}</td><td>{{v.venue_type}}</td><td>{{v.capacity}}</td>
+<td>₹{{v.rental}}</td><td><span class="badge bg-success">{{v.availability}}</span></td>
+<td><a href="{{url_for('delete_venue',id=v.id)}}" class="btn btn-sm btn-danger">Delete</a></td></tr>
+{% else %}<tr><td colspan="7" class="text-center text-muted">No venues yet</td></tr>{% endfor %}
+</tbody></table>
+{% endblock %}

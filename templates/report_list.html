@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3 class="mb-4">{{ title }}</h3>
+<a href="{{ url_for('reports') }}" class="btn btn-secondary mb-3">← Back to Reports</a>
+
+<div class="card shadow-sm">
+<div class="card-body p-0">
+<table class="table table-striped mb-0">
+<thead>
+{% if type == 'booking' %}
+<tr><th>ID</th><th>Event</th><th>Date</th><th>Guests</th><th>Status</th></tr>
+{% elif type == 'customer' %}
+<tr><th>ID</th><th>Name</th><th>Mobile</th><th>Email</th></tr>
+{% elif type == 'venue' %}
+<tr><th>ID</th><th>Name</th><th>Type</th><th>Capacity</th><th>Rental</th></tr>
+{% elif type == 'service_booking' %}
+<tr><th>ID</th><th>Service</th><th>Qty</th><th>Rate</th><th>Total</th></tr>
+{% elif type == 'staff' %}
+<tr><th>ID</th><th>Name</th><th>Designation</th><th>Salary</th></tr>
+{% elif type == 'supplier' %}
+<tr><th>ID</th><th>Name</th><th>Company</th><th>Mobile</th></tr>
+{% elif type == 'payment' %}
+<tr><th>ID</th><th>Booking</th><th>Total</th><th>Paid</th><th>Due</th><th>Status</th></tr>
+{% elif type == 'expense' %}
+<tr><th>ID</th><th>Booking</th><th>Category</th><th>Amount</th><th>Date</th></tr>
+{% endif %}
+</thead>
+<tbody>
+{% for i in items %}
+<tr>
+{% if type == 'booking' %}
+    <td>#{{i.id}}</td><td>{{i.event_name}}</td><td>{{i.event_date}}</td><td>{{i.guests}}</td><td>{{i.status}}</td>
+{% elif type == 'customer' %}
+    <td>{{i.id}}</td><td>{{i.name}}</td><td>{{i.mobile}}</td><td>{{i.email}}</td>
+{% elif type == 'venue' %}
+    <td>{{i.id}}</td><td>{{i.name}}</td><td>{{i.venue_type}}</td><td>{{i.capacity}}</td><td>₹{{i.rental}}</td>
+{% elif type == 'service_booking' %}
+    <td>{{i.id}}</td><td>{{i.service.name if i.service else '-'}}</td><td>{{i.quantity}}</td><td>₹{{i.rate}}</td><td>₹{{i.total}}</td>
+{% elif type == 'staff' %}
+    <td>{{i.id}}</td><td>{{i.name}}</td><td>{{i.designation}}</td><td>₹{{i.salary}}</td>
+{% elif type == 'supplier' %}
+    <td>{{i.id}}</td><td>{{i.name}}</td><td>{{i.company_name}}</td><td>{{i.mobile}}</td>
+{% elif type == 'payment' %}
+    <td>#{{i.id}}</td><td>#{{i.booking_id}}</td><td>₹{{i.total_amount}}</td><td>₹{{i.paid}}</td><td>₹{{i.due}}</td><td>{{i.status}}</td>
+{% elif type == 'expense' %}
+    <td>#{{i.id}}</td><td>#{{i.booking_id}}</td><td>{{i.category}}</td><td>₹{{i.amount}}</td><td>{{i.expense_date}}</td>
+{% endif %}
+</tr>
+{% else %}
+<tr><td colspan="10" class="text-center text-muted py-3">No records found</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div></div>
+{% endblock %}

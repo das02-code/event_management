@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3 class="mb-4">Event Service Bookings</h3>
+<div class="card shadow-sm mb-4"><div class="card-body">
+<form method="POST" class="row g-2">
+    <div class="col-md-3"><select name="booking_id" class="form-select" required>
+        <option value="">Select Booking</option>
+        {% for b in bookings %}<option value="{{b.id}}">#{{b.id}} - {{b.event_name}}</option>{% endfor %}
+    </select></div>
+    <div class="col-md-3"><select name="service_id" class="form-select" required>
+        <option value="">Select Service</option>
+        {% for s in services %}<option value="{{s.id}}">{{s.name}} (₹{{s.rate}})</option>{% endfor %}
+    </select></div>
+    <div class="col-md-2"><input name="quantity" type="number" class="form-control" placeholder="Qty" value="1" required></div>
+    <div class="col-md-2"><input name="rate" type="number" step="0.01" class="form-control" placeholder="Rate" required></div>
+    <div class="col-md-2"><input name="discount" type="number" step="0.01" class="form-control" placeholder="Discount" value="0"></div>
+    <div class="col-md-3"><input name="gst" type="number" step="0.01" class="form-control" placeholder="GST %" value="18"></div>
+    <div class="col-12"><button class="btn btn-primary">Add Service Booking</button></div>
+</form></div></div>
+
+<table class="table table-striped">
+<thead><tr><th>ID</th><th>Booking</th><th>Service</th><th>Qty</th><th>Rate</th><th>Total</th><th>Action</th></tr></thead>
+<tbody>
+{% for s in items %}
+<tr><td>{{s.id}}</td><td>#{{s.booking_id}}</td><td>{{s.service.name if s.service else '-'}}</td>
+<td>{{s.quantity}}</td><td>₹{{s.rate}}</td><td>₹{{s.total}}</td>
+<td><a href="{{url_for('delete_service_booking',id=s.id)}}" class="btn btn-sm btn-danger">Delete</a></td></tr>
+{% else %}<tr><td colspan="7" class="text-center text-muted">No service bookings yet</td></tr>{% endfor %}
+</tbody></table>
+{% endblock %}

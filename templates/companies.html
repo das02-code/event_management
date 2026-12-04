@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3 class="mb-4">Company Details</h3>
+<div class="card shadow-sm mb-4"><div class="card-body">
+<form method="POST" class="row g-2">
+    <div class="col-md-3"><input name="name" class="form-control" placeholder="Company Name" required></div>
+    <div class="col-md-3"><input name="owner" class="form-control" placeholder="Owner"></div>
+    <div class="col-md-3"><input name="contact" class="form-control" placeholder="Contact"></div>
+    <div class="col-md-3"><input name="email" class="form-control" placeholder="Email"></div>
+    <div class="col-md-4"><input name="address" class="form-control" placeholder="Address"></div>
+    <div class="col-md-4"><input name="gstin" class="form-control" placeholder="GSTIN"></div>
+    <div class="col-md-4"><input name="logo" class="form-control" placeholder="Logo URL"></div>
+    <div class="col-12"><button class="btn btn-primary">Add Company</button></div>
+</form></div></div>
+
+<table class="table table-striped">
+<thead><tr><th>ID</th><th>Name</th><th>Owner</th><th>Contact</th><th>Email</th><th>GSTIN</th><th>Action</th></tr></thead>
+<tbody>
+{% for c in items %}
+<tr><td>{{c.id}}</td><td>{{c.name}}</td><td>{{c.owner}}</td><td>{{c.contact}}</td>
+<td>{{c.email}}</td><td>{{c.gstin}}</td>
+<td><a href="{{url_for('delete_company',id=c.id)}}" class="btn btn-sm btn-danger">Delete</a></td></tr>
+{% else %}<tr><td colspan="7" class="text-center text-muted">No companies yet</td></tr>{% endfor %}
+</tbody></table>
+{% endblock %}

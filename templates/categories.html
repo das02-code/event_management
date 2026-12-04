@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3 class="mb-4">Event Categories</h3>
+
+<div class="card shadow-sm mb-4">
+    <div class="card-header bg-white"><strong>Add New Category</strong></div>
+    <div class="card-body">
+        <form method="POST" class="row g-3">
+            <div class="col-md-4"><input name="name" class="form-control" placeholder="Category Name" required></div>
+            <div class="col-md-6"><input name="description" class="form-control" placeholder="Description"></div>
+            <div class="col-md-2"><button class="btn btn-primary w-100">Add</button></div>
+        </form>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body p-0">
+        <table class="table table-striped mb-0">
+            <thead><tr><th>ID</th><th>Name</th><th>Description</th><th>Action</th></tr></thead>
+            <tbody>
+                {% for c in items %}
+                <tr>
+                    <td>{{c.id}}</td><td>{{c.name}}</td><td>{{c.description}}</td>
+                    <td><a href="{{url_for('delete_category', id=c.id)}}" class="btn btn-sm btn-danger">Delete</a></td>
+                </tr>
+                {% else %}
+                <tr><td colspan="4" class="text-center text-muted py-3">No records yet</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

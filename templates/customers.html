@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3 class="mb-4">Customers</h3>
+<div class="card shadow-sm mb-4"><div class="card-body">
+<form method="POST" class="row g-2">
+    <div class="col-md-4"><input name="name" class="form-control" placeholder="Name" required></div>
+    <div class="col-md-4"><input name="mobile" class="form-control" placeholder="Mobile"></div>
+    <div class="col-md-4"><input name="email" class="form-control" placeholder="Email"></div>
+    <div class="col-md-4"><input name="alt_contact" class="form-control" placeholder="Alt Contact"></div>
+    <div class="col-md-4"><input name="gstin" class="form-control" placeholder="GSTIN"></div>
+    <div class="col-md-4"><input name="address" class="form-control" placeholder="Address"></div>
+    <div class="col-12"><button class="btn btn-primary">Add Customer</button></div>
+</form></div></div>
+
+<table class="table table-striped">
+<thead><tr><th>ID</th><th>Name</th><th>Mobile</th><th>Email</th><th>Address</th><th>Action</th></tr></thead>
+<tbody>
+{% for c in items %}
+<tr><td>{{c.id}}</td><td>{{c.name}}</td><td>{{c.mobile}}</td><td>{{c.email}}</td><td>{{c.address}}</td>
+<td><a href="{{url_for('delete_customer',id=c.id)}}" class="btn btn-sm btn-danger">Delete</a></td></tr>
+{% else %}<tr><td colspan="6" class="text-center text-muted">No customers yet</td></tr>{% endfor %}
+</tbody></table>
+{% endblock %}
